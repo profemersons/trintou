@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Trintou 🤙</title>
+
+    <!-- SEO + Preview WhatsApp -->
+    <meta name="description"
+        content="Trintou. Bora comemorar comigo? Confirma presença, vê o dress code e chega junto 💪" />
+    <meta property="og:title" content="Trintou 🤙" />
+    <meta property="og:description" content="30 chegou. Boa gente, boa música e aquela energia boa ✨" />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#sobre-1996">1996</a>
+        <a href="#celebracao">Celebração</a>
+        <a href="#confirmar-presenca">Presença</a>
+        <a href="#dress-code">Dress code</a>
+        <a href="#fotos">Fotos</a>
+        <a href="#lista-desejos">Presentes</a>
+    </nav>
+
+    <header id="home">
+        <h1>Cheguei aos 30. Não sei como.</h1>
+        <p>
+            Mas sei com quem.<br>
+            E dividir esse momento com vocês é mais que justo 🤙
+        </p>
+    </header>
+
+    <!-- SEÇÃO 1996 -->
+    <section id="sobre-1996">
+
+        <p>
+        <h2>Você sabia que coisas incríveis aconteceram em 1996?</h2>
+        Foi um ano bom. <br><br>
+
+        • A chama olímpica acendeu em Atlanta 🔥<br>
+        • O futebol feminino estreou oficialmente nas Olimpíadas<br>
+        • Pokémon surgiu e virou um fenômeno mundial<br>
+        • A ovelha Dolly fez história como o primeiro clone de um mamífero<br>
+        • Franquias como Missão Impossível e Pânico estrearam no cinema<br>
+        • O mundo ouvia Spice Girls, Backstreet Boys, Banda Eva e Claudinho & Buchecha<br>
+        • No Brasil, Rei do Gado e Xica da Silva dominavam a televisão<br>
+        • O país realizou as primeiras eleições municipais com urnas eletrônicas<br><br>
+
+
+        E no dia <strong>01/02</strong>, o resto vocês já sabem.
+        </p>
+
+
+        <img src="./img/img3.png" alt="Birthday Man" class="birthday-image">
+    </section>
+
+    <!-- SEÇÃO CELEBRAÇÃO -->
+    <section id="celebracao">
+        <h2>A Celebração</h2>
+
+        <p>
+            Esse site é um convite.<br>
+            Um convite pra celebrar comigo a chegada dos 30, do jeito que faz sentido pra mim: com gente querida por
+            perto.
+            <br><br>
+
+            <strong>Quando:</strong> 01/02, a partir das 16h<br>
+            <strong>Onde:</strong> Auê São Paulo<br>
+            R. Barbosa Rodrigues, 46 – Consolação, São Paulo<br><br>
+
+            A celebração vai ser em formato de <strong>brunch</strong> — e o combo já está por minha conta 🫶 <br>
+            Quem quiser consumir algo fora do cardápio ou bebidas alcoólicas, pode pedir direto no local.
+            <br><br>
+
+            Se quiser dar uma olhada no que está incluso, deixei o menu do brunch disponível aqui.
+        </p>
+
+        <a href="./doc/menu-brunch.pdf" target="_blank" class="menu-link">
+            Ver menu do brunch (PDF)
+        </a>
+
+        <p><br>
+            Se você leu até aqui, já sabe: espero você lá 🤍
+        </p>
+    </section>
+
+    <!-- CONFIRMAR PRESENÇA -->
+    <section id="confirmar-presenca">
+        <h2>Bora?</h2>
+        <p>
+            Confirma aí pra eu saber quem vem brindar comigo 🥂
+        </p><br>
+
+        <div class="rsvp">
+            <input type="text" id="nome" placeholder="Seu nome" />
+            <button id="btn-presenca">Confirmar presença</button>
+            <div id="msg" class="confirm-msg"></div>
+        </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section id="dress-code">
+        <h2>Dress Code</h2>
+        <p>
+            Vai do jeito que você se sentir bem.<br>
+            Se quiser entrar no clima, essas cores combinam com a vibe da nossa confraternização 👌
+        </p>
+
+        <div class="colors">
+            <div class="color color-1"></div>
+            <div class="color color-2"></div>
+            <div class="color color-3"></div>
+            <div class="color color-4"></div>
+        </div>
+    </section>
+
+    <!-- FOTOS -->
+    <section id="fotos">
+        <h2>Fotos</h2>
+        <p>
+            Tem foto boa, foto ruim ou foto histórica?<br>
+            Se tiver, manda! 📸
+        </p><br>
+
+        <div class="rsvp">
+            <input type="text" id="foto-nome" placeholder="Seu nome" />
+            <input type="file" id="foto-arquivo" accept="image/*" />
+            <button id="btn-foto">Enviar foto</button>
+            <div class="confirm-msg" id="foto-msg"></div>
+        </div>
+    </section>
+
+    <!-- PRESENTES -->
+    <section id="lista-desejos">
+        <h2>Presentes</h2>
+
+        <p>
+            Sua presença é, sem dúvida, o melhor presente que eu poderia receber.
+            Sou imensamente grato por todo o carinho, tempo e histórias que já compartilhamos.
+            <br>
+            Mas, se ainda assim quiser me presentear, deixei algumas sugestões aqui embaixo 👇
+            <br><br>
+        </p>
+
+        <div id="loader-presentes">Carregando ideias boas…</div>
+        <div class="gifts" id="gifts"></div>
+    </section>
+
+    <footer>
+        Feito de última hora e com quase 30 anos nas costas 💪 
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h3>Confirmar presente</h3>
+            <p>
+                Confirmando aqui, esse item fica reservado pra você.<br>
+                Sem stress.
+            </p>
+            <div class="modal-buttons">
+                <button class="cancel" id="btn-cancelar">Voltar</button>
+                <button class="confirm" id="btn-confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
+
+
+<!--
+        <p>
+            Sua presença é, sem dúvida, o melhor presente que eu poderia receber.
+            Sou imensamente grato por todo o carinho, tempo e histórias que já compartilhamos.
+            <br>
+            Mas, se ainda assim quiser me presentear, deixei algumas sugestões aqui embaixo 👇
+            <br><br>
+        </p>
+-->
+<!-- 
+        <p>
+            Sua presença já é tudo. Presente não é obrigação.<br>
+            Mas se você quiser fortalecer o aniversariante, eu deixei umas ideias aqui.
+            Escolhe o que fizer sentido pra você, o importante mesmo é aparecer 💪
+        </p>
+        -->

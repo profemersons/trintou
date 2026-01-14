@@ -1,0 +1,477 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    /* BASE DARK */
+    --bg-main: #1F1F1E;
+    --bg-soft: #2A2A28;
+    --bg-light: #333331;
+
+    /* ACENTOS (cores que você já usava) */
+    --sw-6209: #D8CFC4;
+    --sw-6178: #C9D6CC;
+    --sw-7008: #E5E2DD;
+    --sw-7036: #7A7A7A;
+
+    --text-main: #E8E6E2;
+    --text-soft: #CFCFCB;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    font-weight: 400;
+}
+
+/* NAV */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(31, 31, 30, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    z-index: 1000;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}
+
+/* HEADER */
+
+header {
+    padding: 140px 20px 90px;
+    background: linear-gradient(135deg, #2A2A28, #1F1F1E);
+    text-align: center;
+    animation: fadeIn 1.2s ease;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+    letter-spacing: -0.4px;
+    line-height: 1.25;
+}
+
+#countdown {
+    margin-top: 20px;
+    font-weight: 500;
+    color: var(--text-soft);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 64px 20px;
+    max-width: 1100px;
+    margin: auto;
+    animation: fadeUp 1s ease;
+}
+
+h2 {
+    font-size: 1.9rem;
+    margin-bottom: 25px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+}
+
+/* TEXTOS */
+
+p {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+
+/* IMAGE */
+
+.image-placeholder {
+    width: 100%;
+    height: 320px;
+    background: url('https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=1200&q=80') center/cover;
+    border-radius: 20px;
+    margin: 72px 0;
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* RSVP */
+
+.rsvp {
+    background: var(--bg-soft);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.rsvp input,
+.rsvp button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.rsvp input {
+    border: 1px solid #555;
+    background: var(--bg-light);
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.rsvp button {
+    border: none;
+    background: var(--sw-7036);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* FILE INPUT */
+
+input[type="file"] {
+    padding: 10px;
+    background: var(--bg-light);
+    border: 1px dashed #666;
+    cursor: pointer;
+    color: var(--text-soft);
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--sw-6178);
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.confirm-msg {
+    margin-top: 15px;
+    color: #7ddc8a;
+}
+
+/* DRESS CODE */
+
+.colors {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.color {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    box-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* GIFTS */
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.gift {
+    background: var(--bg-soft);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: transform .3s, opacity .3s;
+}
+
+.gift:hover {
+    transform: translateY(-4px);
+}
+
+.gift.unavailable {
+    opacity: 0.35;
+    filter: grayscale(0.4);
+}
+
+.gift img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.gift-content {
+    padding: 20px;
+}
+
+.gift-content h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.gift-content p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: var(--text-soft);
+}
+
+.gift-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.gift-buttons a,
+.gift-buttons button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border: none;
+    cursor: pointer;
+}
+
+.gift-buttons a {
+    background: var(--sw-6209);
+    color: #2A2A28;
+    text-decoration: none;
+    text-align: center;
+}
+
+.gift-buttons button {
+    background: var(--sw-7036);
+    color: #fff;
+}
+
+.badge {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    border-radius: 12px;
+    background: var(--bg-light);
+    color: var(--text-soft);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+}
+
+/* MICROINTERAÇÕES */
+
+button,
+.gift,
+nav a {
+    transition: all .25s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+nav a:hover {
+    opacity: .7;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--sw-7036);
+}
+
+/* MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-soft);
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    animation: modalIn .35s ease;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.confirm {
+    background: var(--sw-7036);
+    color: #fff;
+}
+
+.cancel {
+    background: var(--bg-light);
+    color: var(--text-main);
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #2e7d32;
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 10px;
+    display: none;
+    font-size: 0.9rem;
+    animation: toastIn .4s ease;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    nav {
+        gap: 12px;
+        font-size: 0.8rem;
+    }
+
+    section {
+        padding: 48px 16px;
+    }
+}
+
+/* DRESS CODE CORES */
+
+.color-1 { background: #D8CFC4; }
+.color-2 { background: #C9D6CC; }
+.color-3 { background: #E5E2DD; }
+.color-4 { background: #7A7A7A; }
+
+/* LOADER */
+
+#loader-presentes {
+    text-align: center;
+    margin: 40px 0;
+    font-weight: 500;
+    color: var(--text-soft);
+}
+
+#gifts {
+    display: none;
+}
+
+/* Imagem do Birthday Man */
+#sobre-1996 .birthday-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;     /* imagem maior */
+    height: auto;
+
+    margin: 2.5rem auto 0; /* centraliza só a imagem */
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+.menu-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transition: opacity .2s ease;
+}
+
+.menu-link:hover {
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding: 12px 16px;
+    }
+
+    nav a {
+        flex: 0 0 auto;
+        font-size: 0.8rem;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
