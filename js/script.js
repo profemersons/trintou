@@ -107,11 +107,23 @@ function enviarFoto() {
     const nome = document.getElementById('foto-nome').value.trim();
     const arquivo = document.getElementById('foto-arquivo').files[0];
     const msg = document.getElementById('foto-msg');
+    const btn = document.getElementById('btn-foto');
+
+    const LIMITE_MB = 8;
+    const LIMITE_BYTES = LIMITE_MB * 1024 * 1024;
 
     if (!nome || !arquivo) {
         msg.innerText = 'Preencha seu nome e escolha uma foto 🤳';
         return;
     }
+
+    if (arquivo.size > LIMITE_BYTES) {
+        msg.innerText = `A foto precisa ter no máximo ${LIMITE_MB}MB 📸`;
+        return;
+    }
+
+    msg.innerText = 'Enviando foto… ⏳';
+    btn.disabled = true;
 
     const reader = new FileReader();
     reader.onload = () => {
@@ -119,16 +131,23 @@ function enviarFoto() {
             method: 'POST',
             body: JSON.stringify({ nome, imagem: reader.result })
         })
-            .then(r => r.json())
-            .then(res => {
-                msg.innerText = res.status === 'ok'
-                    ? 'Foto enviada com sucesso! 🎉'
-                    : 'Erro ao enviar 😢';
-            });
+        .then(response => {
+            if (!response.ok) throw new Error('Erro no envio');
+            msg.innerText = 'Foto enviada com sucesso! 🎉';
+        })
+        .catch(() => {
+            msg.innerText = 'Erro ao enviar a foto 😢';
+        })
+        .finally(() => {
+            btn.disabled = false;
+            document.getElementById('foto-arquivo').value = '';
+            document.getElementById('foto-nome').value = '';
+        });
     };
 
     reader.readAsDataURL(arquivo);
 }
+
 
 /* CONTADOR */
 function iniciarContador() {
@@ -149,3 +168,33 @@ function iniciarContador() {
 
 carregarPresentes();
 iniciarContador();
+
+/* GALERIA - MODAL FULLSCREEN (FIX) */
+const modalImagem = document.getElementById('image-modal');
+const modalImg = document.getElementById('image-modal-content');
+const fecharModalImg = document.getElementById('close-image-modal');
+
+document.addEventListener('click', function (e) {
+    const img = e.target.closest('.look-gallery img');
+    if (!img) return;
+
+    modalImagem.style.display = 'flex';
+    modalImg.src = img.src;
+    document.body.style.overflow = 'hidden';
+});
+
+function fecharModalImagem() {
+    modalImagem.style.display = 'none';
+    modalImg.src = '';
+    document.body.style.overflow = '';
+}
+
+fecharModalImg.addEventListener('click', fecharModalImagem);
+
+modalImagem.addEventListener('click', function (e) {
+    if (e.target === modalImagem) fecharModalImagem();
+});
+
+document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharModalImagem();
+});

@@ -414,6 +414,11 @@ input:focus {
 .color-3 { background: #E5E2DD; }
 .color-4 { background: #7A7A7A; }
 
+/* Dress Code - novas cores inspiradas na imagem */
+.color-5 { background-color: #47584C; } /* verde musgo escuro */
+.color-6 { background-color: #E6ECE6; } /* bege / off-white */
+.color-7 { background-color: #3d5070 } /* azul */
+
 /* LOADER */
 
 #loader-presentes {
@@ -474,4 +479,66 @@ input:focus {
 html, body {
     max-width: 100%;
     overflow-x: hidden;
+}
+
+/* GALERIA DRESS CODE */
+.look-gallery {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.look-gallery img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.look-gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .look-gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .look-gallery {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+/* MODAL GALERIA */
+.image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 16px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
 }
