@@ -177,16 +177,20 @@ input[type="file"]::file-selector-button {
     display: flex;
     gap: 12px;
     margin-top: 20px;
+    flex-wrap: wrap;
 }
 
 .color {
-    width: 54px;
-    height: 54px;
+    width: 52px;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
+    flex-shrink: 0;
+
     box-shadow:
         0 8px 18px rgba(0, 0, 0, 0.6),
         inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
+
 
 /* GIFTS */
 
@@ -407,17 +411,35 @@ input:focus {
     }
 }
 
-/* DRESS CODE CORES */
+/* ===============================
+   DRESS CODE – PALETA DE CORES
+   =============================== */
 
-.color-1 { background: #D8CFC4; }
-.color-2 { background: #C9D6CC; }
-.color-3 { background: #E5E2DD; }
-.color-4 { background: #7A7A7A; }
+/* 🌿 VERDES — do mais escuro ao mais claro */
+.color-1  { background-color: #47584C; } /* verde musgo escuro */
+.color-2  { background-color: #6F7F63; } /* oliva fechado */
+.color-3  { background-color: #7F8F6A; } /* oliva médio */
+.color-4  { background-color: #9BAE9C; } /* verde sálvia */
+.color-5  { background-color: #C9D6CC; } /* verde acinzentado claro */
 
-/* Dress Code - novas cores inspiradas na imagem */
-.color-5 { background-color: #47584C; } /* verde musgo escuro */
-.color-6 { background-color: #E6ECE6; } /* bege / off-white */
-.color-7 { background-color: #3d5070 } /* azul */
+/* 🌾 BEGES / AREIA */
+.color-6  { background-color: #CFC2B2; } /* bege amêndoa */
+.color-7  { background-color: #D6C8B8; } /* bege areia quente */
+.color-8  { background-color: #E2D8CB; } /* areia clara */
+
+/* 🤍 OFF-WHITE */
+.color-9  { background-color: #E5E2DD; } /* off-white natural */
+.color-10 { background-color: #EFEAE3; } /* off-white areia */
+.color-11 { background-color: #F4F1EC; } /* branco quente suave */
+
+/* 🪨 CINZAS */
+.color-12 { background-color: #8A8F8C; } /* cinza esverdeado */
+.color-13 { background-color: #7A7A7A; } /* cinza médio */
+
+/* 🔵 AZUIS (elegantes, fechados) */
+.color-14 { background-color: #3D5070; } /* azul acinzentado */
+.color-15 { background-color: #4E5F66; } /* azul petróleo suave */
+
 
 /* LOADER */
 
