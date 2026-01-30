@@ -84,14 +84,13 @@
             A celebração vai ser em formato de <strong>brunch</strong>, e o combo já está por minha conta 🫶<br>
             Quem quiser consumir algo fora do cardápio ou bebidas alcoólicas, pode pedir direto no local.<br><br>
 
-            Todos os formatos de brunch disponíveis estão no link abaixo. Nos próximos dias também vou divulgar um menu
-            para quem quiser personalizar a própria experiência, com um item principal, uma bebida e uma sobremesa. Os
-            itens ainda estão em negociação, mas a ideia é deixar a manhã do jeitinho que cada um gosta!
+            <strong style="color: #4E9F3D;">🔄 Menu atualizado!</strong> Todos os itens já estão definidos e disponíveis
+            para consulta.<br>
         </p>
 
         <a href="./doc/menu-brunch.pdf" target="_blank" class="menu-link">
             Ver menu do brunch (PDF)
-        </a>
+        </a><br><br>
 
         <p>
             Se você leu até aqui, já sabe: espero você lá 🫶
@@ -104,13 +103,19 @@
         <h2>Bora?</h2>
         <p>
             Confirma aí pra eu saber quem vem brindar comigo 🥂<br>
-             <em>Ei! Confirme sua presença até 26/01</em>
+            <em>Ei! Confirme sua presença até 26/01</em>
         </p><br>
 
         <div class="rsvp">
-            <input type="text" id="nome" placeholder="Seu nome" />
-            <button id="btn-presenca">Confirmar presença</button>
-            <div id="msg" class="confirm-msg"></div>
+            <!-- Inputs escondidos só para não quebrar o JS -->
+            <input type="text" id="nome" style="display:none;" />
+            <button id="btn-presenca" style="display:none;"></button>
+
+            <!-- Mensagem visível -->
+            <p style="text-align:center; font-size:1.1rem; font-weight:500; color:#FF6B6B; margin:0;">
+                O prazo para confirmar presença já foi finalizado.<br>
+                Infelizmente não é mais possível se registrar.
+            </p>
         </div>
     </section>
 
